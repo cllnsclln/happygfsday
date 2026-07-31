@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>happy gf's day, baby!</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background-color: #f1e4f3;
+      color: #fe5d9f;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      font-family: sans-serif;
+      text-align: center;
+      padding: 20px;
+    }
+
+    /* Big Italicized Greeting */
+    .greeting {
+      font-size: 3.2rem;
+      font-style: italic;
+      font-weight: bold;
+      margin-bottom: 8px;
+    }
+
+    /* Monospaced Medium Footnote */
+    .footnote {
+      font-family: monospace;
+      font-size: 1.2rem;
+      margin-bottom: 35px;
+    }
+
+    /* Button Styling */
+    .open-btn {
+      background-color: #d6d2d2;
+      color: black;
+      border: none;
+      padding: 12px 30px;
+      font-size: 1.1rem;
+      font-family: monospace;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: opacity 0.2s, transform 0.1s;
+    }
+
+    .open-btn:hover {
+      opacity: 0.85;
+      transform: scale(1.03);
+    }
+
+    /* Popup Overlay */
+    .modal-overlay {
+      display: none;
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background-color: rgba(0, 0, 0, 0.3);
+      justify-content: center;
+      align-items: center;
+      z-index: 1000;
+      padding: 20px;
+    }
+
+    /* White Rounded Rectangle Modal */
+    .modal-card {
+      background-color: #ffffff;
+      color: #333333;
+      border-radius: 20px;
+      padding: 30px;
+      max-width: 480px;
+      width: 100%;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+      text-align: left;
+      font-family: sans-serif;
+      animation: popIn 0.25s ease-out;
+    }
+
+    .modal-text {
+      font-size: 1rem;
+      line-height: 1.6;
+      white-space: pre-line; /* Retains line breaks naturally */
+      margin-bottom: 25px;
+    }
+
+    .close-btn {
+      background-color: #d6d2d2;
+      color: black;
+      border: none;
+      padding: 8px 20px;
+      border-radius: 6px;
+      cursor: pointer;
+      font-family: monospace;
+      font-size: 0.9rem;
+      display: block;
+      margin: 0 auto;
+    }
+
+    @keyframes popIn {
+      from { transform: scale(0.85); opacity: 0; }
+      to { transform: scale(1); opacity: 1; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Main Opening Screen -->
+  <h1 class="greeting">happy gf's day, baby!</h1>
+  <p class="footnote">for jygs, from jcrc</p>
+  
+  <button class="open-btn" onclick="openModal()">open.</button>
+
+  <!-- Popup Window -->
+  <div id="modalOverlay" class="modal-overlay" onclick="closeOnOutsideClick(event)">
+    <div class="modal-card">
+      <div class="modal-text">hi baby! happy gf's day :D
+a website-ish surprise for THEEEE BEST GF !!
+i'm rlly rlly happy na i get to greet u sa day na 'to (bcs u're my gf tapos gf ko crush ko ?!?!!? :00)
+i think i still haven't thanked you enough for coming into my life and for bringing sunshine back sa akin. i won't get tired of saying na i'm the luckiest person (I RLLY AM BCS HELLO JERMAINE YORK AS MY GF??? WIFE????).
+i love u baby. sobra. pro max.</div>
+      <button class="close-btn" onclick="closeModal()">close.</button>
+    </div>
+  </div>
+
+  <script>
+    function openModal() {
+      document.getElementById('modalOverlay').style.display = 'flex';
+    }
+
+    function closeModal() {
+      document.getElementById('modalOverlay').style.display = 'none';
+    }
+
+    function closeOnOutsideClick(event) {
+      if (event.target.id === 'modalOverlay') {
+        closeModal();
+      }
+    }
+  </script>
+
+</body>
+</html>
