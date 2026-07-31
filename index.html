@@ -39,26 +39,17 @@
       margin-bottom: 35px;
     }
 
-    /* Buttons Container */
-    .btn-group {
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-      align-items: center;
-    }
-
-    /* Button Styling */
+    /* Primary Button Styling */
     .btn {
       background-color: #d6d2d2;
-      color: black;
+      color: #000000;
       border: none;
-      padding: 12px 30px;
+      padding: 12px 32px;
       font-size: 1.1rem;
       font-family: monospace;
       border-radius: 8px;
       cursor: pointer;
       transition: opacity 0.2s, transform 0.1s;
-      min-width: 120px;
     }
 
     .btn:hover {
@@ -66,12 +57,7 @@
       transform: scale(1.03);
     }
 
-    /* Initially hide the next button until open is clicked */
-    #nextBtn {
-      display: none;
-    }
-
-    /* Popup Overlay */
+    /* Modal Background Overlay */
     .modal-overlay {
       display: none;
       position: fixed;
@@ -86,49 +72,49 @@
       padding: 20px;
     }
 
-    /* White Rounded Rectangle Modal */
+    /* White Rounded Rectangle Popup */
     .modal-card {
       background-color: #ffffff;
       color: #333333;
       border-radius: 20px;
       padding: 35px;
-      max-width: 500px;
+      max-width: 520px;
       width: 100%;
       box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
       text-align: left;
       animation: popIn 0.25s ease-out;
     }
 
-    /* Garamond, Italic, Wide Spacing Letter */
-    .modal-text {
-      font-family: 'Garamond', Georgia, serif;
+    /* Letter Text Styling: Garamond, Italic, Wide Line Height & Exact Spacing */
+    .letter-text {
+      font-family: 'Garamond', 'Times New Roman', serif;
       font-style: italic;
-      font-size: 1.2rem;
-      line-height: 1.95;
-      letter-spacing: 0.9px;
+      font-size: 1.25rem;
+      line-height: 1.8;
+      letter-spacing: 0.5px;
       white-space: pre-line;
-      margin-bottom: 25px;
+      margin-bottom: 30px;
       color: #222222;
     }
 
     .close-btn {
-      background-color: #d6d2d2;
-      color: black;
-      border: none;
-      padding: 8px 20px;
-      border-radius: 6px;
-      cursor: pointer;
-      font-family: monospace;
-      font-size: 0.9rem;
       display: block;
-      margin: 15px auto 0 auto;
+      margin: 0 auto;
     }
 
-    /* Lily Bouquet Screen Styling */
-    .bouquet-card {
+    /* Lily Card Container */
+    .lily-card {
       text-align: center;
-      padding: 40px 30px 30px 30px;
-      max-width: 400px;
+      padding: 40px 20px;
+      max-width: 380px;
+    }
+
+    /* Small footnote below the lily flower */
+    .lily-footnote {
+      font-size: 0.85rem;
+      color: #777777;
+      font-style: italic;
+      margin-top: 15px;
     }
 
     @keyframes popIn {
@@ -139,62 +125,91 @@
 </head>
 <body>
 
+  <!-- Opening Page -->
   <h1 class="greeting">happy gf's day, baby!</h1>
   <p class="footnote">for jygs, from jcrc</p>
   
-  <div class="btn-group">
-    <button class="btn" onclick="openLetter()">open.</button>
-    <button id="nextBtn" class="btn" onclick="openFlowers()">next.</button>
-  </div>
+  <button class="btn" onclick="openLetter()">open.</button>
 
-  <div id="letterModal" class="modal-overlay" onclick="closeOnOutsideClick(event, 'letterModal')">
+  <!-- Letter Modal -->
+  <div id="letterModal" class="modal-overlay">
     <div class="modal-card">
-      <div class="modal-text">hi baby! happy gf's day :D
+      <div class="letter-text">hi baby! happy gf's day :D
 
 a website-ish surprise for THEEEE BEST GF !!
+
 i'm rlly rlly happy na i get to greet u sa day na 'to (bcs u're my gf tapos gf ko crush ko ?!?!!? :00)
 i think i still haven't thanked you enough for coming into my life and for bringing sunshine back sa akin. i won't get tired of saying na i'm the luckiest person (I RLLY AM BCS HELLO JERMAINE YORK AS MY GF??? WIFE????).
 
 i love u baby. sobra. pro max.</div>
-      <button class="close-btn" onclick="closeLetter()">close.</button>
+      <button class="btn close-btn" onclick="closeLetterAndShowLily()">close.</button>
     </div>
   </div>
 
-  <div id="flowerModal" class="modal-overlay" onclick="closeOnOutsideClick(event, 'flowerModal')">
-    <div class="modal-card bouquet-card">
+  <!-- Pure HTML/SVG Rose Lily Flower Popup -->
+  <div id="lilyModal" class="modal-overlay" onclick="closeLily()">
+    <div class="modal-card lily-card">
       
-      <svg width="220" height="220" viewBox="0 0 200 200" style="margin: 0 auto; display: block;">
-        <path d="M 85 130 Q 70 170 60 190" stroke="#7caf75" stroke-width="5" fill="none" />
-        <path d="M 100 130 Q 100 170 100 190" stroke="#7caf75" stroke-width="5" fill="none" />
-        <path d="M 115 130 Q 130 170 140 190" stroke="#7caf75" stroke-width="5" fill="none" />
-        <path d="M 80 155 Q 100 165 120 155" stroke="#fe5d9f" stroke-width="6" fill="none" />
-        
-        <path d="M 70 140 Q 40 130 50 110 Q 75 125 70 140 Z" fill="#9bc992"/>
-        <path d="M 130 140 Q 160 130 150 110 Q 125 125 130 140 Z" fill="#9bc992"/>
+      <!-- HTML vector illustration of a Rose Lily -->
+      <svg width="240" height="280" viewBox="0 0 240 280" style="margin: 0 auto; display: block;">
+        <defs>
+          <linearGradient id="petalGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+            <stop offset="0%" stop-color="#ffffff"/>
+            <stop offset="65%" stop-color="#ffb6c1"/>
+            <stop offset="100%" stop-color="#fe5d9f"/>
+          </linearGradient>
+          <linearGradient id="stemGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+            <stop offset="0%" stop-color="#558b2f"/>
+            <stop offset="100%" stop-color="#33691e"/>
+          </linearGradient>
+        </defs>
 
-        <g transform="translate(45, 60)">
-          <path d="M 30 50 Q 10 30 0 0 Q 25 10 30 50 Z" fill="#ffffff" stroke="#f1e4f3"/>
-          <path d="M 30 50 Q 50 30 60 0 Q 35 10 30 50 Z" fill="#ffffff" stroke="#f1e4f3"/>
-          <path d="M 30 50 Q 30 10 30 -10 Q 30 20 30 50 Z" fill="#fff5f8" stroke="#fe5d9f" stroke-width="1.5"/>
-          <circle cx="30" cy="25" r="3" fill="#ffd166"/>
+        <!-- Stem -->
+        <path d="M 120 150 Q 115 210 110 270" stroke="url(#stemGrad)" stroke-width="7" fill="none" stroke-linecap="round"/>
+
+        <!-- Leaves -->
+        <path d="M 116 220 Q 70 200 60 170 Q 95 185 116 220 Z" fill="#558b2f"/>
+        <path d="M 114 200 Q 160 180 170 150 Q 135 165 114 200 Z" fill="#33691e"/>
+
+        <!-- Outer Petals Layer -->
+        <g stroke="#fe5d9f" stroke-width="1.2">
+          <path d="M 120 150 Q 80 180 120 220 Q 160 180 120 150 Z" fill="url(#petalGrad)"/>
+          <path d="M 120 150 Q 50 110 40 50 Q 90 80 120 150 Z" fill="url(#petalGrad)"/>
+          <path d="M 120 150 Q 190 110 200 50 Q 150 80 120 150 Z" fill="url(#petalGrad)"/>
         </g>
 
-        <g transform="translate(70, 30)">
-          <path d="M 30 60 Q 5 35 0 0 Q 30 15 30 60 Z" fill="#ffffff" stroke="#f1e4f3"/>
-          <path d="M 30 60 Q 55 35 60 0 Q 30 15 30 60 Z" fill="#ffffff" stroke="#f1e4f3"/>
-          <path d="M 30 60 Q 30 15 30 -15 Q 30 25 30 60 Z" fill="#ffffff" stroke="#fe5d9f" stroke-width="2"/>
-          <circle cx="30" cy="30" r="3.5" fill="#ffd166"/>
+        <!-- Inner Layer Petals (Rose Lily volume) -->
+        <g stroke="#e83e8c" stroke-width="1.5">
+          <path d="M 120 150 Q 90 80 120 15 Q 150 80 120 150 Z" fill="url(#petalGrad)"/>
+          <path d="M 120 150 Q 40 140 25 100 Q 80 110 120 150 Z" fill="url(#petalGrad)"/>
+          <path d="M 120 150 Q 200 140 215 100 Q 160 110 120 150 Z" fill="url(#petalGrad)"/>
         </g>
 
-        <g transform="translate(95, 60)">
-          <path d="M 30 50 Q 10 30 0 0 Q 25 10 30 50 Z" fill="#ffffff" stroke="#f1e4f3"/>
-          <path d="M 30 50 Q 50 30 60 0 Q 35 10 30 50 Z" fill="#ffffff" stroke="#f1e4f3"/>
-          <path d="M 30 50 Q 30 10 30 -10 Q 30 20 30 50 Z" fill="#fff5f8" stroke="#fe5d9f" stroke-width="1.5"/>
-          <circle cx="30" cy="25" r="3" fill="#ffd166"/>
+        <!-- Center Details & Speckles (Lily Veins) -->
+        <path d="M 120 150 L 120 40" stroke="#d63384" stroke-width="1.5" opacity="0.6"/>
+        <path d="M 120 150 L 55 68" stroke="#d63384" stroke-width="1.5" opacity="0.6"/>
+        <path d="M 120 150 L 185 68" stroke="#d63384" stroke-width="1.5" opacity="0.6"/>
+
+        <!-- Stamens / Pistil -->
+        <g stroke="#854d0e" stroke-width="2" fill="none">
+          <path d="M 120 150 Q 110 120 105 100"/>
+          <path d="M 120 150 Q 115 120 115 95"/>
+          <path d="M 120 150 Q 125 120 125 95"/>
+          <path d="M 120 150 Q 130 120 135 100"/>
+        </g>
+
+        <!-- Anther Tips (Yellow Gold) -->
+        <g fill="#eab308">
+          <ellipse cx="105" cy="98" rx="4" ry="2" transform="rotate(-20 105 98)"/>
+          <ellipse cx="115" cy="93" rx="4" ry="2"/>
+          <ellipse cx="125" cy="93" rx="4" ry="2"/>
+          <ellipse cx="135" cy="98" rx="4" ry="2" transform="rotate(20 135 98)"/>
         </g>
       </svg>
 
-      <button class="close-btn" onclick="closeFlowers()">close.</button>
+      <!-- Small Note below the flower -->
+      <p class="lily-footnote">(tried making this one using shapes with html hehehehe)</p>
+
     </div>
   </div>
 
@@ -203,26 +218,13 @@ i love u baby. sobra. pro max.</div>
       document.getElementById('letterModal').style.display = 'flex';
     }
 
-    function closeLetter() {
+    function closeLetterAndShowLily() {
       document.getElementById('letterModal').style.display = 'none';
-      document.getElementById('nextBtn').style.display = 'block';
+      document.getElementById('lilyModal').style.display = 'flex';
     }
 
-    function openFlowers() {
-      document.getElementById('flowerModal').style.display = 'flex';
-    }
-
-    function closeFlowers() {
-      document.getElementById('flowerModal').style.display = 'none';
-    }
-
-    function closeOnOutsideClick(event, modalId) {
-      if (event.target.id === modalId) {
-        document.getElementById(modalId).style.display = 'none';
-        if (modalId === 'letterModal') {
-          document.getElementById('nextBtn').style.display = 'block';
-        }
-      }
+    function closeLily() {
+      document.getElementById('lilyModal').style.display = 'none';
     }
   </script>
 
