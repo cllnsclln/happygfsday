@@ -121,20 +121,14 @@
       font-family: monospace;
       font-size: 0.9rem;
       display: block;
-      margin: 0 auto;
+      margin: 15px auto 0 auto;
     }
 
     /* Lily Bouquet Screen Styling */
     .bouquet-card {
       text-align: center;
-    }
-
-    .bouquet-title {
-      color: #fe5d9f;
-      font-style: italic;
-      font-size: 1.6rem;
-      margin-bottom: 10px;
-      font-family: 'Garamond', Georgia, serif;
+      padding: 40px 30px 30px 30px;
+      max-width: 400px;
     }
 
     @keyframes popIn {
@@ -145,7 +139,6 @@
 </head>
 <body>
 
-  <!-- Main Opening Screen -->
   <h1 class="greeting">happy gf's day, baby!</h1>
   <p class="footnote">for jygs, from jcrc</p>
   
@@ -154,7 +147,6 @@
     <button id="nextBtn" class="btn" onclick="openFlowers()">next.</button>
   </div>
 
-  <!-- Letter Popup -->
   <div id="letterModal" class="modal-overlay" onclick="closeOnOutsideClick(event, 'letterModal')">
     <div class="modal-card">
       <div class="modal-text">hi baby! happy gf's day :D
@@ -168,24 +160,18 @@ i love u baby. sobra. pro max.</div>
     </div>
   </div>
 
-  <!-- Lily Bouquet Popup -->
   <div id="flowerModal" class="modal-overlay" onclick="closeOnOutsideClick(event, 'flowerModal')">
     <div class="modal-card bouquet-card">
-      <h2 class="bouquet-title">for u, my baby 🪷✨</h2>
       
-      <!-- SVG Lily Bouquet Illustration -->
-      <svg width="180" height="180" viewBox="0 0 200 200" style="margin: 10px auto; display: block;">
-        <!-- Stems & Ribbon -->
+      <svg width="220" height="220" viewBox="0 0 200 200" style="margin: 0 auto; display: block;">
         <path d="M 85 130 Q 70 170 60 190" stroke="#7caf75" stroke-width="5" fill="none" />
         <path d="M 100 130 Q 100 170 100 190" stroke="#7caf75" stroke-width="5" fill="none" />
         <path d="M 115 130 Q 130 170 140 190" stroke="#7caf75" stroke-width="5" fill="none" />
         <path d="M 80 155 Q 100 165 120 155" stroke="#fe5d9f" stroke-width="6" fill="none" />
         
-        <!-- Leaves -->
         <path d="M 70 140 Q 40 130 50 110 Q 75 125 70 140 Z" fill="#9bc992"/>
         <path d="M 130 140 Q 160 130 150 110 Q 125 125 130 140 Z" fill="#9bc992"/>
 
-        <!-- Lily 1 (Left) -->
         <g transform="translate(45, 60)">
           <path d="M 30 50 Q 10 30 0 0 Q 25 10 30 50 Z" fill="#ffffff" stroke="#f1e4f3"/>
           <path d="M 30 50 Q 50 30 60 0 Q 35 10 30 50 Z" fill="#ffffff" stroke="#f1e4f3"/>
@@ -193,7 +179,6 @@ i love u baby. sobra. pro max.</div>
           <circle cx="30" cy="25" r="3" fill="#ffd166"/>
         </g>
 
-        <!-- Lily 2 (Center - Main) -->
         <g transform="translate(70, 30)">
           <path d="M 30 60 Q 5 35 0 0 Q 30 15 30 60 Z" fill="#ffffff" stroke="#f1e4f3"/>
           <path d="M 30 60 Q 55 35 60 0 Q 30 15 30 60 Z" fill="#ffffff" stroke="#f1e4f3"/>
@@ -201,7 +186,6 @@ i love u baby. sobra. pro max.</div>
           <circle cx="30" cy="30" r="3.5" fill="#ffd166"/>
         </g>
 
-        <!-- Lily 3 (Right) -->
         <g transform="translate(95, 60)">
           <path d="M 30 50 Q 10 30 0 0 Q 25 10 30 50 Z" fill="#ffffff" stroke="#f1e4f3"/>
           <path d="M 30 50 Q 50 30 60 0 Q 35 10 30 50 Z" fill="#ffffff" stroke="#f1e4f3"/>
@@ -209,10 +193,6 @@ i love u baby. sobra. pro max.</div>
           <circle cx="30" cy="25" r="3" fill="#ffd166"/>
         </g>
       </svg>
-
-      <p class="modal-text" style="text-align: center; margin-bottom: 20px;">
-        a fresh bouquet of lilies just for you! 💐🤍
-      </p>
 
       <button class="close-btn" onclick="closeFlowers()">close.</button>
     </div>
