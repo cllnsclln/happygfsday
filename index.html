@@ -39,8 +39,16 @@
       margin-bottom: 35px;
     }
 
+    /* Buttons Container */
+    .btn-group {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      align-items: center;
+    }
+
     /* Button Styling */
-    .open-btn {
+    .btn {
       background-color: #d6d2d2;
       color: black;
       border: none;
@@ -50,11 +58,17 @@
       border-radius: 8px;
       cursor: pointer;
       transition: opacity 0.2s, transform 0.1s;
+      min-width: 120px;
     }
 
-    .open-btn:hover {
+    .btn:hover {
       opacity: 0.85;
       transform: scale(1.03);
+    }
+
+    /* Initially hide the next button until open is clicked */
+    #nextBtn {
+      display: none;
     }
 
     /* Popup Overlay */
@@ -77,20 +91,24 @@
       background-color: #ffffff;
       color: #333333;
       border-radius: 20px;
-      padding: 30px;
-      max-width: 480px;
+      padding: 35px;
+      max-width: 500px;
       width: 100%;
       box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
       text-align: left;
-      font-family: sans-serif;
       animation: popIn 0.25s ease-out;
     }
 
+    /* Garamond, Italic, Wide Spacing Letter */
     .modal-text {
-      font-size: 1rem;
-      line-height: 1.6;
-      white-space: pre-line; /* Retains line breaks naturally */
+      font-family: 'Garamond', Georgia, serif;
+      font-style: italic;
+      font-size: 1.2rem;
+      line-height: 1.95;
+      letter-spacing: 0.9px;
+      white-space: pre-line;
       margin-bottom: 25px;
+      color: #222222;
     }
 
     .close-btn {
@@ -106,6 +124,19 @@
       margin: 0 auto;
     }
 
+    /* Lily Bouquet Screen Styling */
+    .bouquet-card {
+      text-align: center;
+    }
+
+    .bouquet-title {
+      color: #fe5d9f;
+      font-style: italic;
+      font-size: 1.6rem;
+      margin-bottom: 10px;
+      font-family: 'Garamond', Georgia, serif;
+    }
+
     @keyframes popIn {
       from { transform: scale(0.85); opacity: 0; }
       to { transform: scale(1); opacity: 1; }
@@ -118,32 +149,99 @@
   <h1 class="greeting">happy gf's day, baby!</h1>
   <p class="footnote">for jygs, from jcrc</p>
   
-  <button class="open-btn" onclick="openModal()">open.</button>
+  <div class="btn-group">
+    <button class="btn" onclick="openLetter()">open.</button>
+    <button id="nextBtn" class="btn" onclick="openFlowers()">next.</button>
+  </div>
 
-  <!-- Popup Window -->
-  <div id="modalOverlay" class="modal-overlay" onclick="closeOnOutsideClick(event)">
+  <!-- Letter Popup -->
+  <div id="letterModal" class="modal-overlay" onclick="closeOnOutsideClick(event, 'letterModal')">
     <div class="modal-card">
       <div class="modal-text">hi baby! happy gf's day :D
+
 a website-ish surprise for THEEEE BEST GF !!
 i'm rlly rlly happy na i get to greet u sa day na 'to (bcs u're my gf tapos gf ko crush ko ?!?!!? :00)
 i think i still haven't thanked you enough for coming into my life and for bringing sunshine back sa akin. i won't get tired of saying na i'm the luckiest person (I RLLY AM BCS HELLO JERMAINE YORK AS MY GF??? WIFE????).
+
 i love u baby. sobra. pro max.</div>
-      <button class="close-btn" onclick="closeModal()">close.</button>
+      <button class="close-btn" onclick="closeLetter()">close.</button>
+    </div>
+  </div>
+
+  <!-- Lily Bouquet Popup -->
+  <div id="flowerModal" class="modal-overlay" onclick="closeOnOutsideClick(event, 'flowerModal')">
+    <div class="modal-card bouquet-card">
+      <h2 class="bouquet-title">for u, my baby 🪷✨</h2>
+      
+      <!-- SVG Lily Bouquet Illustration -->
+      <svg width="180" height="180" viewBox="0 0 200 200" style="margin: 10px auto; display: block;">
+        <!-- Stems & Ribbon -->
+        <path d="M 85 130 Q 70 170 60 190" stroke="#7caf75" stroke-width="5" fill="none" />
+        <path d="M 100 130 Q 100 170 100 190" stroke="#7caf75" stroke-width="5" fill="none" />
+        <path d="M 115 130 Q 130 170 140 190" stroke="#7caf75" stroke-width="5" fill="none" />
+        <path d="M 80 155 Q 100 165 120 155" stroke="#fe5d9f" stroke-width="6" fill="none" />
+        
+        <!-- Leaves -->
+        <path d="M 70 140 Q 40 130 50 110 Q 75 125 70 140 Z" fill="#9bc992"/>
+        <path d="M 130 140 Q 160 130 150 110 Q 125 125 130 140 Z" fill="#9bc992"/>
+
+        <!-- Lily 1 (Left) -->
+        <g transform="translate(45, 60)">
+          <path d="M 30 50 Q 10 30 0 0 Q 25 10 30 50 Z" fill="#ffffff" stroke="#f1e4f3"/>
+          <path d="M 30 50 Q 50 30 60 0 Q 35 10 30 50 Z" fill="#ffffff" stroke="#f1e4f3"/>
+          <path d="M 30 50 Q 30 10 30 -10 Q 30 20 30 50 Z" fill="#fff5f8" stroke="#fe5d9f" stroke-width="1.5"/>
+          <circle cx="30" cy="25" r="3" fill="#ffd166"/>
+        </g>
+
+        <!-- Lily 2 (Center - Main) -->
+        <g transform="translate(70, 30)">
+          <path d="M 30 60 Q 5 35 0 0 Q 30 15 30 60 Z" fill="#ffffff" stroke="#f1e4f3"/>
+          <path d="M 30 60 Q 55 35 60 0 Q 30 15 30 60 Z" fill="#ffffff" stroke="#f1e4f3"/>
+          <path d="M 30 60 Q 30 15 30 -15 Q 30 25 30 60 Z" fill="#ffffff" stroke="#fe5d9f" stroke-width="2"/>
+          <circle cx="30" cy="30" r="3.5" fill="#ffd166"/>
+        </g>
+
+        <!-- Lily 3 (Right) -->
+        <g transform="translate(95, 60)">
+          <path d="M 30 50 Q 10 30 0 0 Q 25 10 30 50 Z" fill="#ffffff" stroke="#f1e4f3"/>
+          <path d="M 30 50 Q 50 30 60 0 Q 35 10 30 50 Z" fill="#ffffff" stroke="#f1e4f3"/>
+          <path d="M 30 50 Q 30 10 30 -10 Q 30 20 30 50 Z" fill="#fff5f8" stroke="#fe5d9f" stroke-width="1.5"/>
+          <circle cx="30" cy="25" r="3" fill="#ffd166"/>
+        </g>
+      </svg>
+
+      <p class="modal-text" style="text-align: center; margin-bottom: 20px;">
+        a fresh bouquet of lilies just for you! 💐🤍
+      </p>
+
+      <button class="close-btn" onclick="closeFlowers()">close.</button>
     </div>
   </div>
 
   <script>
-    function openModal() {
-      document.getElementById('modalOverlay').style.display = 'flex';
+    function openLetter() {
+      document.getElementById('letterModal').style.display = 'flex';
     }
 
-    function closeModal() {
-      document.getElementById('modalOverlay').style.display = 'none';
+    function closeLetter() {
+      document.getElementById('letterModal').style.display = 'none';
+      document.getElementById('nextBtn').style.display = 'block';
     }
 
-    function closeOnOutsideClick(event) {
-      if (event.target.id === 'modalOverlay') {
-        closeModal();
+    function openFlowers() {
+      document.getElementById('flowerModal').style.display = 'flex';
+    }
+
+    function closeFlowers() {
+      document.getElementById('flowerModal').style.display = 'none';
+    }
+
+    function closeOnOutsideClick(event, modalId) {
+      if (event.target.id === modalId) {
+        document.getElementById(modalId).style.display = 'none';
+        if (modalId === 'letterModal') {
+          document.getElementById('nextBtn').style.display = 'block';
+        }
       }
     }
   </script>
